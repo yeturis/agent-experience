@@ -1,0 +1,7 @@
+{
+  "id": "task-3", "success": true,
+  "available_tools": ["run_command", "edit_file", "rare_tool"],
+  "calls": ["run_command"],
+  "observations": [{"key": "test-command", "text": "Run cargo test --locked.", "confirmed": true}],
+  "failures": []
+}

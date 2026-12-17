@@ -1,0 +1,10 @@
+{
+  "id": "stuck-task", "success": false,
+  "available_tools": ["run_command"], "calls": ["run_command"],
+  "observations": [],
+  "failures": [
+    {"fingerprint": "cargo-test-missing-linker", "progress": false},
+    {"fingerprint": "cargo-test-missing-linker", "progress": false},
+    {"fingerprint": "cargo-test-missing-linker", "progress": false}
+  ]
+}
