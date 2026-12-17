@@ -1,0 +1,4 @@
+{
+  "name": "test",
+  "required_tools": ["run_command"]
+}

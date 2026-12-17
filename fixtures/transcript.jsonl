@@ -1,0 +1,5 @@
+{"type":"session_start","id":"task-4","available_tools":["run_command","rare_tool"],"intents":["test"]}
+{"type":"tool_call","name":"run_command"}
+{"type":"observation","key":"test-command","text":"Run cargo test --locked.","confirmed":true}
+{"type":"failure","fingerprint":"missing-dependency","progress":false}
+{"type":"session_end","success":true}
