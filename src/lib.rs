@@ -256,9 +256,13 @@ impl State {
 
     pub fn predict_tools(&self, catalog: &[String], intent: &ToolIntent) -> ToolSelection {
         if intent
-            .required_tools
-            .iter()
-            .any(|tool| tool.trim().is_empty())
+            .name
+            .as_deref()
+            .is_some_and(|name| name.trim().is_empty())
+            || intent
+                .required_tools
+                .iter()
+                .any(|tool| tool.trim().is_empty())
         {
             return ToolSelection {
                 visible: catalog.to_vec(),
@@ -548,7 +552,7 @@ fn normalize_note(text: &str) -> String {
         .map(str::to_lowercase)
         .collect::<Vec<_>>()
         .join(" ")
-        .trim_end_matches('.')
+        .trim_end_matches(|character: char| character.is_ascii_punctuation())
         .to_owned()
 }
 

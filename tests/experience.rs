@@ -224,9 +224,9 @@ fn defragmentation_merges_duplicate_notes_and_retires_bad_evidence() {
         state.ingest(&item).unwrap();
     }
     state.notes.get_mut("test-command").unwrap().insert(
-        "Run  cargo test --locked".into(),
+        "Run  cargo test --locked!".into(),
         Note {
-            text: "Run  cargo test --locked".into(),
+            text: "Run  cargo test --locked!".into(),
             supporting: ["task-1", "task-2", "task-3"].map(str::to_owned).into(),
             contradicting: BTreeSet::new(),
         },
@@ -322,6 +322,16 @@ fn intent_prediction_hides_tools_unused_for_that_intent_and_honors_protection() 
             .hidden
             .is_empty()
     );
+
+    let malformed_intent = state.predict_tools(
+        &catalog,
+        &ToolIntent {
+            name: Some(" ".into()),
+            required_tools: Vec::new(),
+        },
+    );
+    assert!(malformed_intent.hidden.is_empty());
+    assert_eq!(malformed_intent.visible, catalog);
 }
 
 #[test]
