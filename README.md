@@ -1,5 +1,7 @@
 # Agent Experience
 
+Part of [Agent Kit](https://github.com/yeturis/agent-kit), a model-agnostic catalog of independent agent plugins and SDKs.
+
 An agent solves a repository task, then starts the next session without knowing whether that repository's test command actually worked. Agent Experience keeps that learning across sessions. It activates a note only after distinct successful sessions confirm it, hides unused tools without removing them, and suggests an alternative when an agent repeats a failure.
 
 This is a Rust SDK and CLI. It takes explicit session records and emits guidance for the host to apply; it does not modify a model or agent harness. The CLI is offline and calls no model.
