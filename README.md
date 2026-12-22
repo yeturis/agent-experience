@@ -6,6 +6,14 @@ An agent solves a repository task, then starts the next session without knowing 
 
 This is a Rust SDK and CLI. It takes explicit session records and emits guidance for the host to apply; it does not modify a model or agent harness. The CLI is offline and calls no model.
 
+## Choose it when
+
+- A note should become reusable only after distinct successful sessions confirm it.
+- An unused tool should disappear from a host's selection without being deleted; required and pinned tools remain visible.
+- Repeated failures need an alternative or escalation suggestion. The plugin does not stop a run or decide that a tool result is true.
+
+Start with `cargo run --locked -- loops fixtures/loop.json` to see the offline failure-loop example. Use [Agent Task State](https://github.com/yeturis/agent-task-state) instead when the information belongs only to the currently selected task.
+
 ```text
 session records -> confirmed notes -> starting context
                 -> tool usage history -> visible / hidden tools + restore
